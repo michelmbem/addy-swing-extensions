@@ -73,10 +73,8 @@ public class JCalendarCombo
 	}
 
 	public void setSelectedDate(LocalDate selectedDate) {
-		if (selectedDate == null)
-			setChecked(false);
-		else
-			setDate(selectedDate);
+		if (selectedDate != null) setDate(selectedDate);
+		setChecked(selectedDate != null);
 	}
 
 	public String getDateFormat() {
@@ -114,7 +112,7 @@ public class JCalendarCombo
         this.checked = checked;
         firePropertyChange("checked", !checked, checked);
         checkBox.setSelected(checked);
-        spinner.setEnabled(checked);
+        spinner.setEnabled(checked && isEnabled());
     }
 
 	public JSpinner getSpinner() {
@@ -186,7 +184,7 @@ public class JCalendarCombo
 	public void propertyChange(PropertyChangeEvent e) {
 		if (e.getSource() == calendar && e.getPropertyName().equals("selectedDate")) {
 			hidePopupMenu();
-			setDate(calendar.getSelectedDate());
+			setSelectedDate(calendar.getSelectedDate());
 		}
 	}
 
